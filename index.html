@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLASH OF CHAMPIONS: FIQIH SHOLAT ARENA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: arena game show islami — tegang, megah, gelap.
+   IDEA: brankas (vault) berkode yang dibuka tim satu per satu.
+   PICTURE: papan 30 vault berwarna per tingkat.
+   COLOUR and TYPE: hijau zamrud gelap + emas + aksen sian; Poppins tebal, Space Mono.
+   LAYOUT: layar setup tengah, arena = header + papan juara + grid vault. */
+:root{color-scheme:dark;--bg1:#0d4a3a;--bg2:#05271e;--gold:#f5c542;--gold2:#d4a92a;--cyan:#4fd8e6;--ink:#f4f1e6;--panel:#0a3328;--teal:#0f5e50;--tealB:#3fd1b5;--amb:#7b5a0f;--ambB:#f0c23a;--pur:#4e1b3d;--purB:#d46bb2;--red:#ff8a9a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 24L24 6L48 24L72 6L96 24M0 24L24 42L48 24L72 42L96 24' fill='none' stroke='%23d4a92a' stroke-opacity='.13' stroke-width='1.2'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 0%,var(--bg1),var(--bg2) 75%);background-attachment:fixed}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.hide{display:none!important}
+.btn{border:1.5px solid rgba(240,194,58,.55);background:rgba(4,30,23,.7);border-radius:12px;padding:9px 14px;min-height:40px;color:var(--ink);font-weight:600}
+.btn:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(245,197,66,.35)}
+.gold{background:linear-gradient(180deg,#ffd75a,#e0a614);color:#2a1d00;border-color:#ffe28a;box-shadow:0 0 18px rgba(245,197,66,.45)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#setup{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px 60px;text-align:center}
+.bsm{font-family:Amiri,serif;color:var(--gold);font-size:22px;margin:0}
+.icons{font-size:44px;line-height:1;margin:6px 0 10px;color:var(--gold);text-shadow:0 0 16px rgba(245,197,66,.6);display:flex;gap:18px;justify-content:center;align-items:center}
+h1{margin:0;font-weight:800;font-size:clamp(24px,4.4vw,40px);line-height:1.1;color:var(--gold);text-shadow:0 0 18px rgba(245,197,66,.55),0 3px 0 #6b4a00;text-wrap:balance}
+.sub{font-family:"Space Mono",monospace;color:var(--cyan);font-size:14px;letter-spacing:.12em;margin:10px 0 26px}
+.card{width:min(860px,100%);border:2px solid var(--gold2);border-radius:18px;background:rgba(3,25,19,.82);padding:24px;box-shadow:0 0 30px rgba(212,169,42,.3),inset 0 0 30px rgba(0,0,0,.4);text-align:left}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lbl{font-weight:700;font-size:12px;color:var(--gold);margin-bottom:8px;display:block}
+.row{display:flex;gap:8px;align-items:center}
+.inp{width:100%;min-height:40px;border:1.5px solid rgba(240,194,58,.4);background:rgba(0,0,0,.35);border-radius:10px;padding:6px 10px;font-size:16px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.names .inp{min-height:34px;font-size:14px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.presets .btn{min-width:44px;padding:6px 10px}
+.presets .on{border-color:var(--cyan);box-shadow:0 0 10px rgba(79,216,230,.5)}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.acts .gold{font-weight:700;padding:11px 22px}
+.foot{position:fixed;left:0;right:0;bottom:12px;text-align:center;font-size:11px;font-weight:600;color:#e9e2c6}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.mat{border-color:var(--cyan);color:#c9f6fb}
+.mat:hover{box-shadow:0 0 14px rgba(79,216,230,.5)}
+/* materi */
+#matOv .md{width:min(820px,100%)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:6px}
+.mcard{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px;border-radius:12px;border:1.5px solid rgba(79,216,230,.45);background:#0d4a3d;min-height:64px;font-weight:600;font-size:14px;line-height:1.3}
+.mcard:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(245,197,66,.35)}
+.mcard span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a1d00;font-weight:800;font-size:13px}
+.mview h4{margin:0 0 4px;color:var(--gold);font-size:20px;font-weight:700}
+.mview .mi{font-family:"Space Mono",monospace;color:var(--cyan);font-size:12px;margin-bottom:10px}
+.mview p{margin:0 0 10px;font-size:15px}
+.mview ul,.mview ol{margin:0 0 12px;padding-left:22px;font-size:15px}
+.mview li{margin-bottom:5px}
+.mview .note{border-left:4px solid var(--gold);background:rgba(245,197,66,.1);padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px}
+.mnav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid rgba(240,194,58,.3);padding-top:12px}
+</style>
+<section id="setup">
+  <p class="bsm">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+  <div class="icons" aria-hidden="true"><span>☪</span><span>✦</span><span>🕌</span><span>✦</span><span>☪</span></div>
+  <h1>CLASH OF CHAMPIONS: FIQIH SHOLAT ARENA</h1>
+  <p class="sub">Digital Vault Lock Arena – Fiqih Sholat</p>
+  <div class="card">
+    <div class="cols">
+      <div>
+        <span class="lbl">JUMLAH TIM (2–6)</span>
+        <div class="row"><button class="btn" id="minus" aria-label="Kurangi tim">−</button><input class="inp" id="nTeam" type="number" min="2" max="6" value="2"><button class="btn" id="plus" aria-label="Tambah tim">+</button></div>
+        <div class="names" id="names"></div>
+      </div>
+      <div>
+        <label class="lbl" for="dur">DURASI PERTANDINGAN (MENIT)</label>
+        <input class="inp" id="dur" type="number" min="1" max="120" value="1">
+        <div class="presets" id="presets"></div>
+      </div>
+    </div>
+    <div class="acts"><button class="btn gold" id="start">⚔ MASUK ARENA PERTANDINGAN</button><button class="btn mat" id="matBtn">📖 BACA MATERI</button><button class="btn" id="guru1">🔒 PANEL GURU</button></div>
+  </div>
+  <div class="foot">Dikembangkan oleh Muh. Muhajar</div>
+</section>
+
+<style>
+#arena{min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1.5px solid rgba(240,194,58,.45);background:rgba(2,20,15,.6);flex-wrap:wrap}
+.top .grp{display:flex;gap:8px}
+.back{background:#8a1f31;border-color:#ff7b8d}
+.clock{font-weight:800;font-size:clamp(26px,4vw,38px);color:var(--gold);text-shadow:0 0 14px rgba(245,197,66,.7);font-variant-numeric:tabular-nums}
+.clock.low{color:#ff6b6b;text-shadow:0 0 14px rgba(255,80,80,.8)}
+.mus{background:#167a63;border-color:#5ff0c8}
+.body{flex:1;display:grid;grid-template-columns:200px 1fr;gap:10px;padding:10px}
+.lb{border:1.5px solid rgba(240,194,58,.3);border-radius:12px;background:rgba(0,0,0,.3);padding:10px}
+.lb h2{font-size:13px;color:var(--gold);margin:0 0 8px}
+.tm{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:12px;font-weight:600;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);margin-bottom:6px}
+.tm.lead{border-color:var(--gold);background:rgba(245,197,66,.16)}
+.tm b{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-content:stretch}
+.v{border-radius:10px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 2px #000;border:1.5px solid;line-height:1.25;padding:6px;text-align:center}
+.v small{font-weight:700;font-size:12px}
+.v.l1{background:var(--teal);border-color:var(--tealB)}
+.v.l2{background:var(--amb);border-color:var(--ambB)}
+.v.l3{background:var(--pur);border-color:var(--purB)}
+.v:not([disabled]):hover{transform:translateY(-2px);box-shadow:0 0 16px currentColor;filter:brightness(1.15)}
+.v.ok{background:linear-gradient(160deg,#8a7316,#5d4d0d);border-color:#f0d36a;opacity:.85;cursor:default}
+.v.no,.v.hg{background:#2b2f2d;border-color:#555;color:#9aa;opacity:.8;cursor:default}
+.v.hg{border-color:#c0702a;color:#e4a46a}
+@media(max-width:720px){.body{grid-template-columns:1fr}.lb{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}.lb h2{grid-column:1/-1}.tm{margin:0}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="arena" class="hide">
+  <div class="top">
+    <div class="grp"><button class="btn back" id="back">← KEMBALI</button><button class="btn" id="pause">⏸ JEDA</button></div>
+    <div class="clock" id="clock">00:00</div>
+    <div class="grp"><button class="btn mus" id="music">🔊 MUSIK ON</button><button class="btn" id="guru2">🔒 KUNCI</button></div>
+  </div>
+  <div class="body"><aside class="lb" id="lb"></aside><div class="grid" id="grid"></div></div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);z-index:20}
+.md{width:min(640px,100%);max-height:94vh;overflow:auto;background:#0a3a2e;border:2px solid var(--gold2);border-radius:16px;padding:22px;box-shadow:0 0 40px rgba(212,169,42,.35)}
+.md h3{margin:0 0 12px;font-weight:600;font-size:22px;color:var(--gold)}
+.qtime{float:right;font-weight:800;font-size:22px;color:var(--cyan);font-variant-numeric:tabular-nums;border:2px solid var(--cyan);border-radius:50%;width:52px;height:52px;display:grid;place-items:center;margin:-4px 0 6px 10px}
+.qtime.low{color:#ff6b6b;border-color:#ff6b6b;animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.12)}}
+.qt{font-weight:800;font-size:17px;margin:10px 0 12px;clear:both}
+.opt{display:block;width:100%;text-align:left;margin:0 0 10px;padding:11px 14px;min-height:44px;border-radius:10px;border:1.5px solid var(--tealB);background:#0e5446;font-size:14px}
+.opt:hover{background:#13695a}
+.opt.sel{border:2.5px solid var(--gold);background:#17705e;box-shadow:0 0 12px rgba(245,197,66,.4)}
+.err{color:var(--red);font-weight:700;font-size:13px;min-height:20px}
+.mact{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.res{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
+.res.g{background:#0a3d30}.res.r{background:#541722}.res.h{background:#3a2a10}
+.rc{width:min(720px,100%);border:2px solid;border-radius:16px;padding:22px;text-align:center}
+.g .rc{border-color:var(--gold);background:#06291f}.r .rc{border-color:#ff8a9a;background:#3d1119}.h .rc{border-color:#f0a24a;background:#2a1d08}
+.spk{color:var(--gold);font-size:22px;letter-spacing:6px}
+.rc h4{margin:10px 0;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.2}
+.g h4{color:var(--gold)}.r h4{color:#ffb3bf}.h h4{color:#ffc27a}
+.rc p{margin:4px 0;font-size:13px}
+.ex{background:rgba(0,0,0,.35);border-radius:10px;padding:10px 12px;text-align:left;margin:14px 0;font-size:13px}
+.ex b{display:block}
+.pause{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-weight:800;font-size:clamp(48px,9vw,80px);color:var(--gold);text-shadow:0 0 30px rgba(245,197,66,.8);pointer-events:none}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
+.key div{display:flex;justify-content:space-between;font-size:12px;font-weight:600;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#0f4a3c}
+.key b{color:var(--gold);font-size:16px}
+.key small.kq{display:block;font-weight:400;font-size:11px;opacity:.8;margin-top:2px;line-height:1.3}
+.key div{align-items:center;gap:8px}
+.fin li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;margin-bottom:6px;border-radius:10px;background:rgba(255,255,255,.06);font-weight:600;font-size:14px}
+.fin li.w{background:rgba(245,197,66,.2);border:1.5px solid var(--gold)}
+.fin small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.fin ol{list-style:none;padding:0;margin:10px 0}
+@media(max-width:520px){.key{grid-template-columns:1fr}}
+</style>
+<style>
+/* waktu hampir habis: jam & layar berubah warna */
+body.warn .clock{color:#ff9d2e;text-shadow:0 0 18px rgba(255,140,30,.9)}
+body.warn .top{border-bottom-color:#ff9d2e;background:rgba(60,25,0,.55)}
+body.danger .clock{color:#ff3b3b;text-shadow:0 0 22px rgba(255,40,40,1);animation:blink .5s infinite alternate}
+body.danger .top{border-bottom-color:#ff3b3b;background:rgba(70,0,0,.6)}
+body.warn #arena::after,body.danger #arena::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4}
+body.warn #arena::after{box-shadow:inset 0 0 90px rgba(255,140,30,.35)}
+body.danger #arena::after{box-shadow:inset 0 0 140px rgba(255,0,0,.55);animation:vig .5s infinite alternate}
+@keyframes blink{to{opacity:.45;transform:scale(1.08)}}
+@keyframes vig{to{box-shadow:inset 0 0 70px rgba(255,0,0,.25)}}
+.qbar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 0 10px;clear:both}
+.qbar i{display:block;height:100%;width:100%;background:var(--cyan);transition:width 1s linear,background .4s}
+.md.qwarn{border-color:#ff9d2e;box-shadow:0 0 40px rgba(255,140,30,.5)}
+.md.qwarn .qtime{color:#ff9d2e;border-color:#ff9d2e}.md.qwarn .qbar i{background:#ff9d2e}
+.md.qdanger{border-color:#ff3b3b;box-shadow:0 0 50px rgba(255,40,40,.75);animation:shake .25s infinite alternate}
+.md.qdanger .qtime{color:#ff3b3b;border-color:#ff3b3b;animation:pulse .5s infinite alternate}.md.qdanger .qbar i{background:#ff3b3b}
+@keyframes shake{to{transform:translateX(2px)}}
+</style>
+<div id="pauseOv" class="pause hide">DIJEDA</div>
+
+<div id="matOv" class="ov hide"><div class="md" role="dialog" aria-modal="true" aria-labelledby="matTitle">
+  <h3 id="matTitle">📖 MATERI FIQIH SHOLAT</h3>
+  <div id="matBody"></div>
+  <div class="mact"><button class="btn" id="matClose">TUTUP</button></div>
+</div></div>
+
+<div id="qOv" class="ov hide"><div class="md" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="qtime" id="qTime">20</div>
+  <h3 id="qTitle"></h3>
+  <div class="qbar"><i id="qBar"></i></div>
+  <label class="lbl" for="qTeam">Pilih Tim yang Sedang Menjawab</label>
+  <select class="inp" id="qTeam"></select>
+  <div class="qt" id="qText"></div>
+  <div id="qOpts"></div>
+  <div class="err" id="qErr"></div>
+  <div class="mact"><button class="btn" id="qCancel">BATAL</button><button class="btn gold" id="qLock">KUNCI JAWABAN</button></div>
+</div></div>
+
+<div id="pwOv" class="ov hide"><div class="md" role="dialog" aria-modal="true">
+  <h3>🔒 VERIFIKASI GURU</h3>
+  <label class="lbl" for="pw">Password Guru</label>
+  <input class="inp" id="pw" type="password" autocomplete="off">
+  <div class="err" id="pwErr"></div>
+  <div class="mact"><button class="btn" id="pwCancel">BATAL</button><button class="btn gold" id="pwOk">MASUK</button></div>
+</div></div>
+
+<div id="keyOv" class="ov hide"><div class="md"><h3>KUNCI JAWABAN</h3><div class="key" id="keyList"></div><div class="mact"><button class="btn gold" id="keyClose">TUTUP</button></div></div></div>
+
+<div id="resOv" class="res hide"><div class="rc"><div class="spk">✦✧✦</div><h4 id="rTitle"></h4><p id="r1"></p><p id="r2"></p><div class="ex"><b>Penjelasan:</b><span id="rEx"></span></div><button class="btn gold" id="rNext">LANJUT</button></div></div>
+
+<div id="finOv" class="ov hide"><div class="md fin"><h3>🏆 PERTANDINGAN SELESAI</h3><p id="finWin" style="margin:0;font-weight:700;color:var(--cyan)"></p><ol id="finList"></ol><div class="mact"><button class="btn gold" id="finAgain">MAIN LAGI</button></div></div></div>
+
+<style>
+/* panel guru: editor bank soal */
+#editor{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath d='M0 24L24 6L48 24L72 6L96 24M0 24L24 42L48 24L72 42L96 24' fill='none' stroke='%23d4a92a' stroke-opacity='.13' stroke-width='1.2'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 0%,var(--bg1),var(--bg2) 75%)}
+.ehead{padding:14px 16px 12px;border-bottom:1.5px solid rgba(240,194,58,.5);background:rgba(2,20,15,.85)}
+.ehead h2{margin:0 0 10px;font-size:20px;color:var(--gold);font-weight:700}
+.ebar{display:flex;flex-wrap:wrap;gap:8px}
+.ebar .btn{font-size:12px;font-weight:700;padding:8px 12px}
+.ebar .red{background:#8a1f31;border-color:#ff7b8d}
+.ebar .grn{background:#167a63;border-color:#5ff0c8}
+.einfo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:12px;color:#cfe9e2}
+.einfo select{min-height:34px;border-radius:8px;background:rgba(0,0,0,.35);border:1.5px solid rgba(240,194,58,.4);color:var(--ink);padding:4px 8px}
+.dirty{color:#ffb36b;font-weight:700}
+.saved{color:#7dffcf;font-weight:700}
+.ebody{flex:1;overflow:auto;padding:14px 16px 40px}
+.ecard{max-width:900px;margin:0 auto 14px;border:1.5px solid rgba(240,194,58,.45);border-radius:14px;background:rgba(3,25,19,.85);padding:14px 16px}
+.ecard.bad{border-color:#ff6b6b;box-shadow:0 0 14px rgba(255,80,80,.5)}
+.ecard h5{margin:0 0 8px;font-size:15px;color:#fff}
+.ecard h5 small{color:var(--cyan);font-weight:600;margin-left:6px}
+.ecard label{display:block;font-size:12px;font-weight:700;color:var(--gold);margin:8px 0 4px}
+.ecard textarea,.ecard input,.ecard select{width:100%;border-radius:8px;border:1.5px solid rgba(240,194,58,.35);background:rgba(0,0,0,.35);color:var(--ink);padding:7px 9px;font:inherit;font-size:14px}
+.ecard textarea{min-height:58px;resize:vertical}
+.ecard .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.vhead{max-width:900px;margin:18px auto 8px;font-weight:800;color:var(--gold);font-size:16px;border-bottom:1px solid rgba(240,194,58,.3);padding-bottom:4px}
+@media(max-width:560px){.ecard .g2{grid-template-columns:1fr}}
+#dlgOv{z-index:70}#pw2Ov{z-index:60}
+#printArea{display:none}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;font:12pt/1.45 Poppins,Arial,sans-serif;color:#000}
+  #printArea h1{font-size:18pt;margin:0 0 4pt;color:#000;text-shadow:none;text-align:left}#printArea h2{font-size:14pt;margin:14pt 0 6pt;border-bottom:1px solid #999}
+  #printArea .pq{break-inside:avoid;margin:0 0 9pt}#printArea .pq p{margin:0 0 2pt}
+  #printArea table{border-collapse:collapse;width:100%;font-size:10.5pt}#printArea td,#printArea th{border:1px solid #888;padding:3pt 5pt;text-align:left;vertical-align:top}
+}
+</style>
+<section id="editor" class="hide" aria-label="Panel Guru">
+  <div class="ehead">
+    <h2>🔒 PANEL GURU — BANK SOAL FIQIH SHOLAT</h2>
+    <div class="ebar">
+      <button class="btn gold" id="eSave">SIMPAN PERUBAHAN</button>
+      <button class="btn red" id="eReset">RESET BAWAAN</button>
+      <button class="btn" id="ePw">GANTI PASSWORD</button>
+      <button class="btn" id="ePrintQ">CETAK SOAL</button>
+      <button class="btn" id="ePrintK">CETAK KUNCI</button>
+      <button class="btn grn" id="eBack">KEMBALI MENU</button>
+    </div>
+    <div class="einfo"><label for="eJump">Lompat ke:</label><select id="eJump"></select><span id="eState" class="saved">✓ Tersimpan</span><span>90 soal · 3 soal per vault · perubahan disimpan di browser ini</span></div>
+  </div>
+  <div class="ebody" id="eBody"></div>
+</section>
+
+<div id="pw2Ov" class="ov hide"><div class="md" role="dialog" aria-modal="true">
+  <h3>GANTI PASSWORD GURU</h3>
+  <label class="lbl" for="pwOld">Password Lama</label><input class="inp" id="pwOld" type="password" autocomplete="off">
+  <label class="lbl" for="pwNew" style="margin-top:10px">Password Baru (minimal 4 karakter)</label><input class="inp" id="pwNew" type="password" autocomplete="off">
+  <label class="lbl" for="pwNew2" style="margin-top:10px">Konfirmasi Password Baru</label><input class="inp" id="pwNew2" type="password" autocomplete="off">
+  <div class="err" id="pw2Err"></div>
+  <div class="mact"><button class="btn" id="pw2Cancel">BATAL</button><button class="btn gold" id="pw2Ok">SIMPAN PASSWORD</button></div>
+</div></div>
+
+<div id="dlgOv" class="ov hide"><div class="md" role="alertdialog" aria-modal="true">
+  <h3 id="dlgT"></h3><p id="dlgM" style="margin:0 0 6px;white-space:pre-line"></p>
+  <div class="mact" id="dlgB"></div>
+</div></div>
+
+<div id="printArea"></div>
+<script>
+{
+const QSEC=20;
+// [soal, [opsi benar, pengecoh...], penjelasan]  — opsi benar selalu ditulis pertama, lalu diacak ke posisi KEY
+// Bank soal bawaan: 30 vault × 3 soal {t: soal, o: [A,B,C,D], k: indeks jawaban benar, e: penjelasan}
+const DEF=[[{"t": "Jumlah rakaat sholat Subuh adalah...", "o": ["3 rakaat", "2 rakaat", "4 rakaat", "5 rakaat"], "k": 1, "e": "Sholat Subuh terdiri dari dua rakaat fardhu."}, {"t": "Jumlah rakaat sholat Zuhur adalah...", "o": ["4 rakaat", "2 rakaat", "3 rakaat", "5 rakaat"], "k": 0, "e": "Sholat Zuhur terdiri dari empat rakaat fardhu."}, {"t": "Jumlah rakaat sholat fardhu lima waktu dalam keadaan biasa adalah...", "o": ["17 rakaat", "15 rakaat", "19 rakaat", "21 rakaat"], "k": 0, "e": "Subuh 2 + Zuhur 4 + Asar 4 + Maghrib 3 + Isya 4 = 17 rakaat."}], [{"t": "Sholat fardhu yang berjumlah tiga rakaat adalah...", "o": ["Maghrib", "Subuh", "Zuhur", "Isya"], "k": 0, "e": "Maghrib memiliki tiga rakaat fardhu."}, {"t": "Di antara sholat fardhu lima waktu dalam keadaan biasa, yang berjumlah dua rakaat adalah...", "o": ["Zuhur", "Asar", "Isya", "Subuh"], "k": 3, "e": "Subuh adalah satu-satunya sholat fardhu lima waktu yang berjumlah dua rakaat."}, {"t": "Sholat Isya terdiri dari ... rakaat.", "o": ["Dua", "Empat", "Tiga", "Lima"], "k": 1, "e": "Sholat Isya terdiri dari empat rakaat fardhu."}], [{"t": "Salah satu syarat sah sholat adalah...", "o": ["Memakai pakaian baru", "Menghadap kiblat", "Berpuasa", "Membaca doa qunut"], "k": 1, "e": "Menghadap kiblat termasuk syarat sah sholat bagi orang yang mampu."}, {"t": "Berikut yang termasuk syarat sah sholat adalah...", "o": ["Suci badan, pakaian, dan tempat dari najis", "Membaca surat pendek", "Memakai peci", "Sholat di masjid"], "k": 0, "e": "Suci badan, pakaian, dan tempat dari najis termasuk syarat sah sholat."}, {"t": "Yang BUKAN termasuk syarat sah sholat adalah...", "o": ["Membaca doa iftitah", "Menutup aurat", "Menghadap kiblat", "Suci dari hadas"], "k": 0, "e": "Doa iftitah adalah sunnah hai'ah, bukan syarat sah sholat."}], [{"t": "Menutup aurat dalam sholat termasuk...", "o": ["Sunnah hai'ah", "Pembatal sholat", "Rukun khutbah", "Syarat sah sholat"], "k": 3, "e": "Menutup aurat adalah syarat sah sholat."}, {"t": "Suci badan, pakaian, dan tempat dari najis termasuk...", "o": ["Sunnah ab'adh", "Rukun sholat", "Pembatal sholat", "Syarat sah sholat"], "k": 3, "e": "Suci dari najis termasuk syarat sah sholat, dipenuhi sebelum sholat dimulai."}, {"t": "Menghadap kiblat dalam sholat termasuk...", "o": ["Sunnah hai'ah", "Makruh", "Syarat sah sholat", "Rukun khutbah"], "k": 2, "e": "Menghadap kiblat termasuk syarat sah sholat bagi yang mampu."}], [{"t": "Bersuci dari hadas dilakukan dengan...", "o": ["Membaca istighfar", "Membayar zakat", "Wudhu atau mandi wajib", "Mendengarkan khutbah"], "k": 2, "e": "Hadas kecil disucikan dengan wudhu, hadas besar dengan mandi wajib; tayamum dapat menggantikan keduanya apabila memenuhi syarat."}, {"t": "Jika tidak ada air atau ada uzur, bersuci dari hadas dapat diganti dengan...", "o": ["Membaca istighfar", "Berpuasa", "Tayamum", "Bersedekah"], "k": 2, "e": "Jika ada uzur, bersuci dari hadas boleh diganti dengan tayamum."}, {"t": "Bersuci dari hadas besar dilakukan dengan...", "o": ["Wudhu saja", "Membaca basmalah", "Mandi wajib", "Mencuci tangan"], "k": 2, "e": "Hadas besar disucikan dengan mandi wajib; hadas kecil dengan wudhu."}], [{"t": "Masuk waktu sholat termasuk...", "o": ["Sunnah ab'adh", "Makruh", "Rukun jenazah", "Syarat sah sholat"], "k": 3, "e": "Sholat fardhu wajib dikerjakan setelah waktunya masuk."}, {"t": "Tanpa rukhsah yang sah, sholat fardhu sebelum masuk waktunya hukumnya...", "o": ["Sah dan berpahala", "Sunnah", "Hanya makruh", "Tidak sah"], "k": 3, "e": "Masuk waktu adalah syarat sah, jadi sholat sebelum waktunya tidak sah."}, {"t": "Di antara syarat wajib sholat adalah...", "o": ["Kaya", "Sudah menikah", "Islam, baligh, dan berakal", "Pandai membaca kitab"], "k": 2, "e": "Syarat wajib sholat: Islam, baligh, berakal, suci dari haid dan nifas, dan telah sampai dakwah."}], [{"t": "Arti takbiratul ihram adalah...", "o": ["Takbir ketika rukuk", "Takbir penutup khutbah", "Takbir Id saja", "Takbir pembuka sholat"], "k": 3, "e": "Takbiratul ihram adalah ucapan Allahu Akbar untuk memulai sholat."}, {"t": "Sholat dimulai dengan ... dan diakhiri dengan salam.", "o": ["Doa iftitah", "Membaca Al-Fatihah", "Takbiratul ihram", "Rukuk"], "k": 2, "e": "Sholat dimulai dengan takbiratul ihram dan diakhiri dengan salam."}, {"t": "Ucapan takbiratul ihram adalah...", "o": ["Subhanallah", "Alhamdulillah", "Allahu Akbar", "Astaghfirullah"], "k": 2, "e": "Takbiratul ihram diucapkan dengan lafaz Allahu Akbar."}], [{"t": "Bagi orang yang sholat fardhu sendirian, membaca Al-Fatihah menurut mazhab Syafi’i adalah...", "o": ["Sunnah hai'ah", "Rukun pada tiap rakaat", "Makruh", "Khusus imam"], "k": 1, "e": "Membaca Al-Fatihah adalah rukun pada setiap rakaat menurut mazhab Syafi'i."}, {"t": "Bacaan yang menjadi rukun setiap rakaat bagi orang yang sholat sendirian adalah...", "o": ["Surat Al-Ikhlas", "Ayat Kursi", "Surat Al-Fatihah", "Doa qunut"], "k": 2, "e": "Membaca Al-Fatihah adalah rukun pada setiap rakaat menurut mazhab Syafi'i."}, {"t": "Dalam pengelompokan materi ini, jika empat thuma’ninah digabungkan dengan gerakannya, jumlah rukun sholat adalah...", "o": ["13", "10", "17", "20"], "k": 0, "e": "Pengelompokan ini menghasilkan 13; jika empat thuma’ninah dihitung tersendiri jumlahnya 17."}], [{"t": "Arah yang wajib dihadapi ketika sholat adalah...", "o": ["Arah timur", "Arah masjid terdekat", "Arah matahari", "Ka'bah/kiblat"], "k": 3, "e": "Menghadap Ka'bah (kiblat) wajib bagi orang yang sholat dan mampu."}, {"t": "Kiblat umat Islam ketika sholat adalah...", "o": ["Masjid Nabawi", "Masjidil Aqsa", "Gunung Uhud", "Ka'bah di Makkah"], "k": 3, "e": "Kiblat umat Islam adalah Ka'bah di Masjidil Haram, Makkah."}, {"t": "Menghadap kiblat wajib bagi orang yang sholat dan...", "o": ["Mampu menghadapnya", "Sedang berpuasa", "Sudah berhaji", "Berada di masjid"], "k": 0, "e": "Menghadap kiblat wajib bagi orang yang mampu menghadapnya."}], [{"t": "Gerakan rukun setelah i'tidal adalah...", "o": ["Salam", "Sujud", "Tasyahhud akhir", "Qunut"], "k": 1, "e": "Setelah i'tidal, gerakan rukun berikutnya adalah sujud."}, {"t": "Gerakan rukun setelah rukuk adalah...", "o": ["Sujud", "I'tidal", "Salam", "Tasyahhud"], "k": 1, "e": "Setelah rukuk, gerakan rukun berikutnya adalah i'tidal."}, {"t": "Urutan gerakan rukun yang benar adalah...", "o": ["Sujud – rukuk – i'tidal", "Rukuk – i'tidal – sujud", "I'tidal – rukuk – sujud", "Rukuk – sujud – i'tidal"], "k": 1, "e": "Urutannya rukuk, lalu i'tidal, kemudian sujud. Tertib juga termasuk rukun."}], [{"t": "Thuma'ninah berarti...", "o": ["Membaca sangat cepat", "Tenang sejenak pada gerakan rukun", "Menambah rakaat", "Berbicara pelan"], "k": 1, "e": "Thuma’ninah adalah tenang sejenak ketika rukuk, i’tidal, sujud, dan duduk di antara dua sujud."}, {"t": "Rukuk, i'tidal, dan sujud harus dikerjakan dengan...", "o": ["Thuma'ninah", "Tergesa-gesa", "Mata terpejam", "Suara keras"], "k": 0, "e": "Thuma’ninah adalah tenang sejenak ketika rukuk, i’tidal, sujud, dan duduk di antara dua sujud."}, {"t": "Diam sejenak sampai anggota badan tenang pada gerakan rukun disebut...", "o": ["Thuma'ninah", "Tasyahhud", "I'tidal", "Tertib"], "k": 0, "e": "Thuma’ninah adalah tenang sejenak ketika rukuk, i’tidal, sujud, dan duduk di antara dua sujud."}], [{"t": "Sunnah ab'adh yang ditinggalkan dianjurkan diganti dengan...", "o": ["Sujud sahwi", "Sujud tilawah", "Mengulang wudhu", "Azan ulang"], "k": 0, "e": "Sunnah ab'adh yang tertinggal dianjurkan diganti dengan sujud sahwi sebelum salam."}, {"t": "Yang termasuk sunnah ab'adh adalah...", "o": ["Membaca amin", "Doa iftitah", "Mengangkat tangan saat takbir", "Tasyahhud awal"], "k": 3, "e": "Tasyahhud awal termasuk sunnah ab'adh; yang lain sunnah hai'ah."}, {"t": "Jika tertinggal, yang dianjurkan diganti dengan sujud sahwi adalah...", "o": ["Doa iftitah", "Qunut Subuh", "Membaca amin", "Salam kedua"], "k": 1, "e": "Qunut Subuh termasuk sunnah ab'adh, sehingga jika tertinggal diganti sujud sahwi."}], [{"t": "Contoh sunnah hai'ah adalah...", "o": ["Tasyahhud awal", "Mengangkat tangan saat takbir", "Qunut Subuh", "Duduk antara dua sujud"], "k": 1, "e": "Mengangkat tangan saat takbir termasuk sunnah hai'ah; jika tertinggal tidak perlu sujud sahwi."}, {"t": "Membaca doa iftitah termasuk...", "o": ["Sunnah hai'ah", "Sunnah ab'adh", "Rukun sholat", "Syarat sah sholat"], "k": 0, "e": "Doa iftitah termasuk sunnah hai'ah."}, {"t": "Jika sunnah hai'ah tertinggal, maka...", "o": ["Tidak perlu sujud sahwi", "Wajib mengulang sholat", "Sholatnya batal", "Wajib sujud tilawah"], "k": 0, "e": "Sunnah hai'ah yang tertinggal tidak perlu diganti sujud sahwi."}], [{"t": "Berbicara sengaja di luar bacaan sholat dapat...", "o": ["Menambah pahala", "Mengganti wudhu", "Menjadi sunnah", "Membatalkan sholat"], "k": 3, "e": "Berbicara dengan sengaja di luar bacaan sholat membatalkan sholat."}, {"t": "Berikut yang membatalkan sholat adalah...", "o": ["Membaca surat pendek", "Mengangkat tangan saat takbir", "Membaca amin", "Berhadas"], "k": 3, "e": "Berhadas, misalnya buang angin, membatalkan sholat."}, {"t": "Terbuka aurat dengan sengaja ketika sholat...", "o": ["Menambah pahala", "Hanya makruh", "Membatalkan sholat", "Dianjurkan"], "k": 2, "e": "Menutup aurat adalah syarat sah, jadi membukanya dengan sengaja membatalkan sholat."}], [{"t": "Makan atau minum dengan sengaja ketika sholat...", "o": ["Menyempurnakan sholat", "Menjadi sunnah", "Membatalkan sholat", "Hanya makruh"], "k": 2, "e": "Makan atau minum dengan sengaja ketika sholat membatalkan sholat."}, {"t": "Tertawa terbahak-bahak ketika sholat...", "o": ["Diperbolehkan", "Sunnah", "Membatalkan sholat", "Menyempurnakan sholat"], "k": 2, "e": "Tertawa terbahak-bahak termasuk hal yang membatalkan sholat."}, {"t": "Tanpa uzur yang dibenarkan, gerakan besar di luar gerakan sholat membatalkan sholat jika dilakukan sebanyak...", "o": ["Satu kali", "Dua kali terpisah", "Tiga kali berturut-turut", "Sepuluh kali terpisah"], "k": 2, "e": "Menurut mazhab Syafi'i, tiga gerakan besar berturut-turut membatalkan sholat."}], [{"t": "Makmum masbuq adalah makmum yang...", "o": ["Mendapat waktu cukup membaca Al-Fatihah", "Memimpin sholat dari awal", "Selalu tertinggal dua rakaat", "Tidak mendapat waktu cukup membaca Al-Fatihah bersama imam"], "k": 3, "e": "Ukuran masbuq adalah tidak cukupnya waktu membaca Al-Fatihah dengan kecepatan wajar."}, {"t": "Makmum datang saat imam rukuk dan sempat rukuk dengan thuma’ninah sebelum imam bangkit. Apa status rakaatnya?", "o": ["Harus diulang", "Tidak dihitung", "Dihitung setengah", "Dihitung satu rakaat"], "k": 3, "e": "Rakaat dapat terhitung ketika rukuk dengan thuma’ninah bersama imam sesuai ketentuan."}, {"t": "Jika makmum masbuq masih memiliki rakaat tertinggal, setelah imam salam ia harus...", "o": ["Langsung ikut salam", "Mengulang sholat dari awal", "Berdiri menyempurnakan rakaat yang tertinggal", "Melakukan sujud tilawah"], "k": 2, "e": "Makmum masbuq berdiri setelah imam salam untuk menyempurnakan rakaat yang tertinggal."}], [{"t": "Syarat penting imam berjamaah adalah...", "o": ["Paling kaya", "Paling tua selalu", "Memakai pakaian putih", "Sah sholatnya dan memenuhi ketentuan imam"], "k": 3, "e": "Imam harus sah sholatnya dan memenuhi ketentuan menjadi imam, misalnya bacaannya baik."}, {"t": "Berikut yang termasuk syarat menjadi imam adalah...", "o": ["Paling kaya", "Paling tinggi badannya", "Islam dan berakal", "Memakai sorban"], "k": 2, "e": "Imam harus Islam, berakal, sah sholatnya, dan bacaannya baik."}, {"t": "Imam sebaiknya dipilih dari orang yang...", "o": ["Paling cepat sholatnya", "Paling lama tinggal di kampung", "Bacaannya baik dan sah sholatnya", "Paling keras suaranya saja"], "k": 2, "e": "Syarat penting imam adalah sah sholatnya dan bacaannya baik."}], [{"t": "Jika imam lupa tasyahhud awal lalu sudah berdiri tegak, menurut masyhur Syafi'i imam...", "o": ["Wajib membatalkan sholat", "Tidak kembali duduk dan menyempurnakan sholat", "Langsung salam", "Mengulang dari awal"], "k": 1, "e": "Imam yang sudah berdiri tegak tidak kembali duduk; sholat disempurnakan lalu sujud sahwi sebelum salam."}, {"t": "Jika ragu sudah tiga atau empat rakaat, menurut mazhab Syafi'i yang diambil adalah...", "o": ["Bilangan yang paling banyak", "Mengulang sholat dari awal", "Bilangan yang paling sedikit", "Bertanya kepada orang lain"], "k": 2, "e": "Ambil bilangan yang paling sedikit (tiga), tambah satu rakaat, lalu sujud sahwi sebelum salam."}, {"t": "Imam lupa tasyahhud awal dan sudah berdiri tegak. Tindakan yang tepat adalah...", "o": ["Melanjutkan sholat lalu sujud sahwi", "Kembali duduk tasyahhud", "Membatalkan sholat", "Langsung salam"], "k": 0, "e": "Ia tidak kembali duduk; sholat dilanjutkan lalu sujud sahwi sebelum salam."}], [{"t": "Sujud sahwi dikerjakan sebanyak...", "o": ["Satu kali sujud", "Tiga kali sujud", "Empat kali sujud", "Dua kali sujud"], "k": 3, "e": "Sujud sahwi dilakukan dua kali sujud sebelum salam."}, {"t": "Sujud sahwi dikerjakan pada waktu...", "o": ["Sebelum takbiratul ihram", "Setelah membaca Al-Fatihah", "Ketika i'tidal", "Sebelum salam"], "k": 3, "e": "Sujud sahwi dikerjakan dua kali sujud sebelum salam."}, {"t": "Hukum sujud sahwi adalah...", "o": ["Sunnah", "Wajib", "Makruh", "Haram"], "k": 0, "e": "Sujud sahwi hukumnya sunnah."}], [{"t": "Rukun khutbah Jumat yang benar adalah...", "o": ["Membaca iqamah", "Membaca hamdalah dan shalawat", "Sujud dua kali", "Azan oleh jamaah"], "k": 1, "e": "Membaca hamdalah dan shalawat kepada Nabi termasuk rukun khutbah Jumat."}, {"t": "Sholat Jumat dikerjakan sebanyak...", "o": ["Empat rakaat", "Dua rakaat", "Tiga rakaat", "Satu rakaat"], "k": 1, "e": "Sholat Jumat dikerjakan dua rakaat setelah dua khutbah."}, {"t": "Berwasiat takwa dalam khutbah Jumat termasuk...", "o": ["Sunnah sholat", "Rukun khutbah", "Pembatal khutbah", "Syarat wajib Jumat"], "k": 1, "e": "Berwasiat takwa termasuk rukun khutbah Jumat."}], [{"t": "Musafir akan menempuh 20 km untuk perjalanan mubah. Apakah jarak itu memenuhi syarat qashar?", "o": ["Ya, karena perjalanan mubah", "Tidak, belum dua marhalah", "Ya, jika membawa bekal", "Ya, jika dilakukan siang hari"], "k": 1, "e": "Jarak perjalanan belum memenuhi dua marhalah."}, {"t": "Musafir menempuh 150 km untuk perjalanan mubah, tetapi masih berada di permukiman asal. Bolehkah ia mulai qashar?", "o": ["Belum, harus keluar batas permukiman", "Boleh karena niat perjalanan", "Boleh jika membawa kendaraan", "Wajib qashar saat itu"], "k": 0, "e": "Syarat qashar antara lain telah keluar batas permukiman."}, {"t": "Musafir memenuhi syarat jarak, tetapi bermakmum kepada imam mukim yang sholat Zuhur empat rakaat. Berapa rakaat ia kerjakan?", "o": ["Empat", "Dua", "Tiga", "Bebas dua atau empat"], "k": 0, "e": "Makmum yang mengikuti imam sholat sempurna tidak mengqashar."}], [{"t": "Musafir memenuhi semua syarat qashar dan mengerjakan Zuhur, Asar serta Isya secara terpisah. Total rakaat ketiganya jika diqashar?", "o": ["6", "8", "9", "12"], "k": 0, "e": "Masing-masing dua rakaat, total enam."}, {"t": "Musafir menjamak Maghrib dan Isya tanpa qashar. Berapa total rakaat?", "o": ["4", "5", "6", "7"], "k": 3, "e": "Maghrib tiga dan Isya empat; jamak saja tidak mengurangi rakaat."}, {"t": "Musafir hendak mengqashar Subuh menjadi satu rakaat dan Asar menjadi dua. Penilaian yang tepat?", "o": ["Keduanya boleh", "Hanya Asar boleh jika syarat terpenuhi", "Hanya Subuh boleh", "Keduanya tidak boleh"], "k": 1, "e": "Subuh tidak dapat diqashar; Asar dapat diqashar."}], [{"t": "Musafir hendak jamak taqdim Zuhur–Asar, tetapi mengerjakan Asar terlebih dahulu. Syarat apa yang tidak dipenuhi?", "o": ["Niat qashar", "Tertib", "Jumlah rakaat", "Menghadap kiblat"], "k": 1, "e": "Jamak taqdim mensyaratkan sholat pertama didahulukan."}, {"t": "Musafir telah sholat Zuhur dengan niat jamak taqdim, lalu sengaja berjeda lama sebelum Asar. Syarat apa yang dilanggar?", "o": ["Muwalah", "Jarak dua marhalah", "Niat qashar", "Jumlah rakaat Zuhur"], "k": 0, "e": "Muwalah berarti kedua sholat dilakukan tanpa jeda lama."}, {"t": "Musafir berniat jamak taqdim ketika sholat Zuhur sebelum salam. Jika syarat lain terpenuhi, bagaimana niatnya?", "o": ["Memenuhi syarat", "Tidak sah karena harus sebelum takbir", "Tidak sah karena harus setelah salam", "Hanya sah untuk jamak ta’khir"], "k": 0, "e": "Niat jamak taqdim dapat dilakukan dalam sholat pertama sebelum salam."}], [{"t": "Musafir ingin menunda Zuhur ke waktu Asar dengan jamak ta’khir. Kapan ia harus berniat menunda?", "o": ["Setelah Asar selesai", "Setelah waktu Zuhur habis", "Saat memulai Asar saja", "Pada waktu Zuhur ketika masih cukup waktu"], "k": 3, "e": "Niat menunda dilakukan pada waktu sholat pertama."}, {"t": "Musafir berniat jamak ta’khir pada waktu Maghrib. Di waktu Isya ia sholat Isya dahulu, lalu Maghrib. Jika syarat lain terpenuhi, bagaimana hukumnya?", "o": ["Tidak sah karena tidak tertib", "Wajib mengulang keduanya", "Hanya Isya sah", "Jamak ta’khir sah karena tertib tidak disyaratkan"], "k": 3, "e": "Tertib bukan syarat jamak ta’khir."}, {"t": "Musafir memenuhi syarat jamak ta’khir dan qashar Zuhur–Asar. Ia melaksanakan keduanya pada waktu Asar. Bagaimana jumlah rakaatnya?", "o": ["4 dan 4", "2 dan 4", "2 dan 2", "1 dan 1"], "k": 2, "e": "Keduanya merupakan sholat empat rakaat yang dapat diqashar."}], [{"t": "Pasien tidak mampu berdiri, tetapi mampu duduk. Ia memilih berbaring tanpa alasan lain. Posisi yang semestinya dipilih adalah...", "o": ["Berdiri meski tidak mampu", "Berbaring langsung", "Duduk", "Telentang langsung"], "k": 2, "e": "Posisi sholat disesuaikan kemampuan; duduk didahulukan bila mampu."}, {"t": "Pasien tidak mampu berdiri maupun duduk, tetapi mampu berbaring miring. Posisi berikutnya yang sesuai adalah...", "o": ["Duduk dengan dipaksa", "Telentang langsung", "Miring menghadap kiblat", "Menunggu sembuh"], "k": 2, "e": "Berbaring miring dilakukan bila tidak mampu duduk."}, {"t": "Pasien muslim baligh, berakal, dan tidak memiliki penghalang kewajiban lain. Ia tidak mampu melakukan gerakan normal. Apa prinsip yang berlaku?", "o": ["Menunggu sembuh", "Gugur kewajiban karena sakit", "Tetap sholat sesuai kemampuan", "Selalu wajib berdiri"], "k": 2, "e": "Sakit tidak otomatis menggugurkan kewajiban sholat."}], [{"t": "Seseorang sengaja mengakhiri sholat jenazah setelah tiga takbir. Rukun apa yang belum lengkap?", "o": ["Rukuk", "Sujud", "Tasyahhud", "Empat takbir"], "k": 3, "e": "Empat takbir termasuk rukun sholat jenazah."}, {"t": "Seseorang membaca Al-Fatihah, shalawat dan doa jenazah pada urutannya. Setelah takbir keempat ia langsung salam. Bagaimana hukum doa yang tidak dibaca setelah takbir keempat?", "o": ["Rukun yang tertinggal", "Syarat sah yang tertinggal", "Wajib diganti sujud sahwi", "Sunnah yang boleh ditinggalkan"], "k": 3, "e": "Doa setelah takbir keempat merupakan sunnah."}, {"t": "Sebagian warga telah menunaikan sholat jenazah secara sah. Apa konsekuensi hukum bagi warga muslim lainnya?", "o": ["Tetap wajib setiap individu", "Wajib mengulang bersama", "Kewajiban kolektif telah terpenuhi", "Sholat jenazah menjadi haram"], "k": 2, "e": "Fardhu kifayah terpenuhi bila sebagian telah melaksanakannya."}], [{"t": "Imam sholat Zuhur batal wudhu di tengah sholat. Makmum ingin tetap berjamaah. Apa tindakan yang tepat?", "o": ["Mengikuti imam yang batal", "Mengulang seluruh sholat tanpa sebab", "Menunggu imam kembali sambil berbicara", "Melanjutkan dengan imam pengganti yang memenuhi syarat"], "k": 3, "e": "Pergantian imam (istikhlaf) memungkinkan jamaah melanjutkan sholat."}, {"t": "Imam sholat Asar batal karena hadas. Tidak ada imam pengganti. Apa pilihan yang dibenarkan bagi makmum?", "o": ["Wajib membatalkan sholat", "Wajib menunggu imam kembali", "Meneruskan sholat sendiri", "Tetap mengikuti imam yang batal"], "k": 2, "e": "Makmum boleh meneruskan sholat sendiri dalam kasus ini."}, {"t": "Imam membaca Al-Fatihah sangat cepat. Makmum tidak mendapat waktu cukup membaca dengan kecepatan wajar. Ketika imam rukuk, apa yang dilakukan makmum masbuq yang langsung membaca Al-Fatihah?", "o": ["Tetap berdiri sampai imam sujud", "Mengulang takbiratul ihram", "Mengikuti rukuk imam sesuai ketentuan", "Membatalkan sholat"], "k": 2, "e": "Dalam keadaan ini, sisa bacaan Al-Fatihah ditanggung imam sesuai ketentuan masbuq."}], [{"t": "Orang yang sholat sendiri membaca ayat sajdah. Ia tidak melakukan sujud tilawah. Apa kedudukan sujud yang ditinggalkan?", "o": ["Rukun", "Sunnah", "Syarat sah", "Pembatal sholat"], "k": 1, "e": "Sujud tilawah hukumnya sunnah."}, {"t": "Dalam sholat Subuh sendiri, seseorang lupa qunut dan juga membaca ayat sajdah. Sujud apa yang berkaitan dengan bacaan ayat sajdah?", "o": ["Sujud sahwi", "Sujud rukun", "Sujud tilawah", "Sujud pengganti qunut"], "k": 2, "e": "Ayat sajdah menjadi sebab sujud tilawah, bukan sahwi."}, {"t": "Perbedaan sebab sujud sahwi dan sujud tilawah adalah...", "o": ["Sahwi antara lain karena meninggalkan sunnah ab’adh; tilawah karena ayat sajdah", "Keduanya hanya karena lupa rakaat", "Tilawah karena lupa tasyahhud awal", "Sahwi karena membaca ayat sajdah"], "k": 0, "e": "Sujud sahwi memiliki beberapa sebab, termasuk meninggalkan sunnah ab’adh; tilawah terkait ayat sajdah."}], [{"t": "Dalam keadaan bahaya yang memenuhi ketentuan khauf, satu kelompok sholat dan kelompok lain berjaga. Apa tujuan pengaturan ini?", "o": ["Menghapus kewajiban sholat", "Mengganti seluruh rukun", "Menjadikan sholat tidak wajib", "Menjaga ibadah sekaligus kewaspadaan"], "k": 3, "e": "Salah satu tata cara khauf menjaga pelaksanaan sholat dan kewaspadaan."}, {"t": "Seseorang dalam situasi aman merasa sedikit cemas menghadapi ujian sekolah. Apakah ia otomatis boleh menggunakan tata cara sholat khauf?", "o": ["Ya, semua rasa takut cukup", "Ya, bila ujian sulit", "Ya, jika sholat berjamaah", "Tidak, harus ada kondisi bahaya yang memenuhi ketentuan"], "k": 3, "e": "Khauf tidak berlaku otomatis untuk kecemasan biasa."}, {"t": "Guru menjelaskan pembagian kelompok sholat dan berjaga dalam kondisi khauf. Ayat yang secara langsung menjadi dasar penjelasan tersebut adalah...", "o": ["QS. An-Nisa 102", "QS. Al-Fatihah 1", "QS. Al-Ikhlas 1", "QS. Al-Kautsar 2"], "k": 0, "e": "QS. An-Nisa 102 menjelaskan sholat dalam situasi ancaman."}], [{"t": "Musafir memenuhi syarat qashar. Ia menjamak Maghrib dan Isya pada waktu Maghrib dan hanya mengqashar Isya. Berapa total rakaat?", "o": ["4", "5", "6", "7"], "k": 1, "e": "Maghrib tiga ditambah Isya dua."}, {"t": "Musafir memenuhi syarat qashar, tetapi tidak berniat qashar saat takbiratul ihram Asar. Berapa rakaat Asar yang harus ia selesaikan?", "o": ["Dua", "Empat", "Tiga", "Satu"], "k": 1, "e": "Niat qashar harus ada saat takbiratul ihram."}, {"t": "Musafir memenuhi syarat jamak dan qashar. Ia menjamak Zuhur–Asar tanpa qashar, lalu menjamak Maghrib–Isya dengan qashar Isya. Berapa total rakaat empat sholat itu?", "o": ["11", "13", "10", "8"], "k": 1, "e": "Zuhur 4 + Asar 4 + Maghrib 3 + Isya 2 = 13."}]];
+const SKEY="coc_fiqih_bank_v1", PKEY="coc_fiqih_pw_v1";
+const clone=x=>JSON.parse(JSON.stringify(x));
+function store(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function fetchS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function validBank(b){return Array.isArray(b)&&b.length===30&&b.every(v=>Array.isArray(v)&&v.length>=1&&v.every(q=>q&&typeof q.t==="string"&&Array.isArray(q.o)&&q.o.length===4&&q.o.every(x=>typeof x==="string")&&Number.isInteger(q.k)&&q.k>=0&&q.k<4&&typeof q.e==="string"))}
+let BANK=(()=>{try{const b=JSON.parse(fetchS(SKEY));if(validBank(b))return b}catch(e){}return clone(DEF)})();
+let PW=fetchS(PKEY)||"1234";
+const L="ABCD";
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// setiap permainan: tiap vault ambil 1 soal acak dari 3, posisi jawaban diacak merata (A/B/C/D masing-masing 7–8)
+let VQ=[];
+function buildGame(){const keys=shuf([..."AAAAAAABBBBBBBCCCCCCCCDDDDDDDD"]);
+  VQ=BANK.map((vs,i)=>{const q=vs[Math.floor(Math.random()*vs.length)],k=L.indexOf(keys[i]),rest=shuf(q.o.filter((_,j)=>j!==q.k)),opts=[];let r=0;
+    for(let j=0;j<4;j++)opts.push(j===k?q.o[q.k]:rest[r++]);return{t:q.t,opts,k,e:q.e,pts:i<10?100:i<20?200:300,lvl:i<10?"Mudah":i<20?"Sedang":"Sulit"}})}
+
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const pad=n=>String(n).padStart(2,"0"), fmt=s=>pad(Math.floor(s/60))+":"+pad(s%60);
+let names=["Tim 1","Tim 2"], teams=[], vs=[], left=0, paused=false, tick=null, cur=-1, sel=-1, qLeft=QSEC, ended=false, afterPw=null;
+
+/* ---------- AUDIO (WebAudio, tanpa file) — sama dengan Cipher Vault Arena ---------- */
+let ac=null, musicOn=true, musikTimer=null;
+function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}return ac}
+function tn(f,d=.15,type="sine",vol=.15,when=0){const a=audio();if(!a)return;
+  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+when;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+const sfx={
+  ok(){[523,659,784].forEach((f,i)=>tn(f,.15,"square",.12,i*.08));tn(1047,.5,"triangle",.25,.24);tn(1319,.5,"triangle",.15,.24)},
+  no(){[196,165,131].forEach((f,i)=>tn(f,.28,"sawtooth",.16,i*.2))},
+  click(){tn(880,.05,"square",.05)},
+  tik(){tn(1200,.06,"square",.07)},
+  buzz(){tn(110,.6,"sawtooth",.16);tn(116,.6,"square",.07)},
+  fan(){[523,659,784,1047].forEach((f,i)=>tn(f,.3,"triangle",.2,i*.15));tn(1319,.8,"triangle",.15,.6)}};
+// musik tegang: minor, bass berdenyut, dentuman; makin cepat & keras di 1 menit terakhir
+const NADA=n=>440*2**((n-69)/12);
+const AKAR=[40,36,38,35];                                  // E – C – D – B (2 birama per akord)
+const PAD=[[64,67,71],[64,67,72],[62,66,69],[63,66,71]];
+function dentum(when=0,vol=.5){const a=audio();if(!a)return;
+  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+when;
+  o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.18);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+.3)}
+let total=60, wT=20, dT=10, mStep=0;
+function langkah(){
+  const genting=!ended&&left<=60;                            // menit terakhir: lebih cepat & keras
+  const bar=Math.floor(mStep/16)%8, akar=AKAR[Math.floor(bar/2)], s=mStep%16;
+  tn(NADA(akar+[0,12,0,7][s%4]),.1,"sawtooth",genting?.09:.07);              // bass berdenyut
+  if(s%4===0)dentum(0,genting?.6:.45);                                     // dentuman tiap ketukan
+  if(genting&&s%4===2)dentum(0,.3);
+  if(s%2===1)tn(6000+Math.random()*3000,.02,"square",.015);                // hi-hat
+  if(s===0)PAD[Math.floor(bar/2)].forEach(n=>tn(NADA(n),1.6,"triangle",.035));
+  if(s===8&&bar%2===1)tn(NADA(76+(bar===7?1:0)),.5,"square",.03);         // nada peringatan
+  mStep++;musikTimer=setTimeout(langkah,genting?88:107)}
+function musicStart(){if(!musicOn||musikTimer||!audio())return;langkah()}
+function musicStop(){clearTimeout(musikTimer);musikTimer=null}
+document.addEventListener("pointerdown",()=>{if(ac&&ac.state!=="running")try{ac.resume()}catch(e){}},true);
+/* ---------- SETUP ---------- */
+function renderNames(){const n=names.length;$("nTeam").value=n;$("names").innerHTML=names.map((v,i)=>`<input class="inp" aria-label="Nama tim ${i+1}" data-i="${i}" value="${esc(v)}">`).join("")}
+function setN(n){n=Math.max(2,Math.min(6,n||2));while(names.length<n)names.push("Tim "+(names.length+1));names.length=n;renderNames()}
+$("names").addEventListener("input",e=>{const i=+e.target.dataset.i;if(!isNaN(i))names[i]=e.target.value});
+$("minus").onclick=()=>setN(names.length-1);$("plus").onclick=()=>setN(names.length+1);$("nTeam").onchange=e=>setN(+e.target.value);
+$("presets").innerHTML=[1,5,10,15,30].map(m=>`<button class="btn" data-m="${m}">${m}</button>`).join("");
+$("presets").onclick=e=>{const m=e.target.dataset.m;if(m){$("dur").value=m;markPreset()}};
+function markPreset(){for(const b of $("presets").children)b.classList.toggle("on",b.dataset.m===$("dur").value)}
+$("dur").oninput=markPreset;renderNames();markPreset();
+
+$("start").onclick=()=>{audio();buildGame();teams=names.map((n,i)=>({name:n.trim()||("Tim "+(i+1)),score:0,b:0,s:0,h:0}));
+  vs=VQ.map(()=>({st:"",by:""}));left=total=Math.max(1,+$("dur").value||1)*60;wT=Math.min(total,Math.max(20,Math.round(total*.3)));dT=Math.min(wT-1,Math.max(10,Math.round(total*.1)));paused=false;ended=false;
+  $("setup").classList.add("hide");$("arena").classList.remove("hide");$("pause").textContent="⏸ JEDA";$("pauseOv").classList.add("hide");
+  renderGrid();renderLB();renderClock();clearInterval(tick);tick=setInterval(sec,1000);musicStart()};
+
+/* ---------- ARENA ---------- */
+function renderGrid(){$("grid").innerHTML=VQ.map((q,i)=>{const v=vs[i],lv=i<10?"l1":i<20?"l2":"l3",no="VAULT #"+pad(i+1);
+  if(v.st==="ok")return`<button class="v ok" disabled>🔓 ${no}<small>${esc(v.by)}</small></button>`;
+  if(v.st==="no")return`<button class="v no" disabled>✕ ${no}<small>DIBAHAS</small></button>`;
+  if(v.st==="hg")return`<button class="v hg" disabled>⏱ ${no}<small>HANGUS</small></button>`;
+  return`<button class="v ${lv}" data-i="${i}">${no}<small>${q.pts} PTS</small></button>`}).join("")}
+function renderLB(){const r=teams.map((t,i)=>({...t,i})).sort((a,b)=>b.score-a.score||b.b-a.b);
+  // poin sama = peringkat sama (semua 0 di awal → semua bermahkota)
+  $("lb").innerHTML="<h2>🏆 PAPAN JUARA</h2>"+r.map(t=>{const rk=1+teams.filter(x=>x.score>t.score).length;
+    return`<div class="tm ${rk===1&&t.score>0?"lead":""}"><span>${rk===1?"👑":"#"+rk} ${esc(t.name)}</span><b>${t.score}</b></div>`}).join("")}
+function renderClock(){$("clock").textContent=fmt(left);const live=!$("arena").classList.contains("hide");
+  document.body.classList.toggle("warn",live&&left<=wT&&left>dT);document.body.classList.toggle("danger",live&&left<=dT&&!ended)}
+function sec(){if(paused||ended)return;left--;renderClock();if(left<=0)finish()}
+$("grid").onclick=e=>{const b=e.target.closest(".v[data-i]");if(!b||paused||ended)return;sfx.click();openQ(+b.dataset.i)};
+$("pause").onclick=()=>{if(ended)return;paused=!paused;$("pause").textContent=paused?"▶ LANJUT":"⏸ JEDA";$("pauseOv").classList.toggle("hide",!paused);paused?musicStop():musicStart()};
+$("music").onclick=()=>{audio();musicOn=!musicOn;$("music").textContent=musicOn?"🔊 MUSIK ON":"🔇 MUSIK OFF";musicOn&&!paused&&!ended?musicStart():musicStop()};
+$("back").onclick=()=>{clearInterval(tick);clearInterval(qTick);musicStop();closeAll();$("arena").classList.add("hide");$("setup").classList.remove("hide")};
+
+/* ---------- SOAL ---------- */
+let qTick=null;
+function openQ(i){cur=i;sel=-1;qLeft=QSEC;const q=VQ[i];
+  $("qTitle").textContent=`VAULT #${pad(i+1)} — ${q.pts} PTS • ${q.lvl}`;
+  $("qTeam").innerHTML='<option value="">— Pilih Tim —</option>'+teams.map((t,k)=>`<option value="${k}">${esc(t.name)}</option>`).join("");
+  $("qText").textContent=q.t;$("qErr").textContent="";
+  $("qOpts").innerHTML=q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${L[k]}. ${esc(o)}</button>`).join("");
+  showQT();$("qOv").classList.remove("hide");clearInterval(qTick);qTick=setInterval(qSec,1000)}
+function showQT(){$("qTime").textContent=qLeft;$("qBar").style.width=(qLeft/QSEC*100)+"%";const m=$("qOv").firstElementChild;
+  m.classList.toggle("qwarn",qLeft<=10&&qLeft>5);m.classList.toggle("qdanger",qLeft<=5)}
+function qSec(){if(paused)return;qLeft--;showQT();if(qLeft<=5&&qLeft>0)sfx.tik();else if(qLeft<=10&&qLeft>0)tn(1000,.04,"square",.04);if(qLeft<=0){clearInterval(qTick);timeout()}}
+$("qOpts").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;sel=+b.dataset.k;sfx.click();for(const x of $("qOpts").children)x.classList.toggle("sel",x===b)};
+$("qCancel").onclick=()=>{clearInterval(qTick);$("qOv").classList.add("hide")};
+$("qLock").onclick=()=>{const tv=$("qTeam").value;if(tv===""){$("qErr").textContent="Pilih tim terlebih dahulu.";return}
+  if(sel<0){$("qErr").textContent="Pilih jawaban terlebih dahulu.";return}
+  clearInterval(qTick);const q=VQ[cur],t=teams[+tv],right=sel===q.k;$("qOv").classList.add("hide");
+  if(right){t.score+=q.pts;t.b++;vs[cur]={st:"ok",by:t.name};sfx.ok();
+    result("g",`ACCESS GRANTED! +${q.pts} PTS`,`${t.name} — MasyaAllah, Jawaban Benar!`,"✨ Jawaban terkunci dan poin masuk ke papan juara.",q.e)}
+  else{t.s++;vs[cur]={st:"no",by:t.name};sfx.no();
+    result("r","ACCESS DENIED! JAWABAN SALAH!",`${t.name} perlu evaluasi.`,`Jawaban Benar: ${L[q.k]}. ${q.opts[q.k]}`,q.e)}};
+function timeout(){const q=VQ[cur],tv=$("qTeam").value;if(tv!=="")teams[+tv].h++;vs[cur]={st:"hg",by:""};$("qOv").classList.add("hide");sfx.buzz();
+  result("h","WAKTU HABIS! VAULT HANGUS",(tv!==""?teams[+tv].name+" tidak mendapat poin.":"Tidak ada tim yang menjawab."),`Jawaban Benar: ${L[q.k]}. ${q.opts[q.k]}`,q.e)}
+function result(c,h,a,b,e){$("resOv").className="res "+c;$("rTitle").textContent=h;$("r1").textContent=a;$("r2").textContent=b;$("rEx").textContent=" "+e;renderGrid();renderLB();$("rNext").focus()}
+let finPending=false;
+$("rNext").onclick=()=>{$("resOv").className="res hide";if(finPending){finPending=false;showFin()}else if(!ended&&vs.every(v=>v.st))finish()};
+
+/* ---------- MATERI ---------- */
+const M=[
+["Pengertian & bilangan rakaat", "Sholat adalah ibadah dengan ucapan dan perbuatan tertentu, diawali takbiratul ihram dan diakhiri salam.", ["Dalam keadaan biasa, jumlah rakaat fardhu lima waktu adalah Subuh 2, Zuhur 4, Asar 4, Maghrib 3, dan Isya 4.", "Total 17 rakaat."], "Dipakai di vault 01–02, 30"],
+["Syarat wajib & syarat sah", "Di antara syarat wajib sholat adalah Islam, baligh, berakal, tidak sedang haid atau nifas, dan telah menerima dakwah Islam.", ["Syarat sah antara lain Islam, mumayyiz, mengetahui kewajiban sholat, masuk waktu (kecuali rukhsah yang sah), suci dari hadas dan najis, menutup aurat, serta menghadap kiblat sesuai kemampuan dan ketentuan.", "Syarat yang harus terus terpenuhi dijaga selama sholat.", "Hadas kecil disucikan dengan wudhu dan hadas besar dengan mandi wajib; tayamum dapat menggantikan keduanya jika memenuhi syarat."], "Dipakai di vault 03–06, 09"],
+["Rukun sholat", "Rukun adalah bagian pokok sholat.", ["Dalam pengelompokan 13 rukun pada materi ini, empat thuma’ninah digabung dengan gerakannya.", "Jika dihitung terpisah, jumlahnya 17.", "Ada pula penghitungan lain dalam literatur Syafi’iyah.", "Niat dilakukan dalam hati bersamaan dengan takbiratul ihram.", "Berdiri bagi yang mampu dalam sholat fardhu; takbiratul ihram; membaca Al-Fatihah (termasuk basmalah); rukuk dengan thuma’ninah; i’tidal dengan thuma’ninah; dua sujud dengan thuma’ninah; duduk antara dua sujud dengan thuma’ninah; duduk tasyahhud akhir; membaca tasyahhud akhir; shalawat Nabi pada tasyahhud akhir; salam pertama; tertib.", "Thuma’ninah berarti anggota badan tenang sejenak pada empat posisi tersebut.", "Al-Fatihah wajib pada setiap rakaat, dengan keringanan tertentu bagi makmum masbuq."], "Dipakai di vault 07–08, 10–11"],
+["Sunnah ab’adh & hai’ah", "Sunnah ab’adh: misalnya tasyahhud awal, duduk tasyahhud awal, shalawat Nabi pada tasyahhud awal dan qunut Subuh.", ["Jika ditinggalkan, dianjurkan sujud sahwi.", "Sunnah hai’ah: misalnya doa iftitah, ta’awudz, amin, bacaan surat setelah Al-Fatihah sesuai ketentuan, mengangkat tangan ketika takbir, tasbih rukuk dan sujud, serta salam kedua.", "Meninggalkannya tidak menjadi sebab sujud sahwi."], "Dipakai di vault 12–13"],
+["Hal yang membatalkan sholat", "Contohnya berhadas, terkena najis yang tidak dimaafkan, membuka aurat, sengaja berbicara di luar bacaan sholat, sengaja makan atau minum, dan gerakan besar tiga kali berturut-turut tanpa uzur yang dibenarkan.", ["Gerakan ringan tidak otomatis membatalkan.", "Aurat yang tersingkap karena angin dan segera ditutup kembali tidak membatalkan selama tidak terjadi pembatal lain.", "Tertawa bersuara hingga menimbulkan huruf, sengaja meninggalkan rukun, dan berpaling dari kiblat tanpa alasan yang dibenarkan juga dapat membatalkan.", "Rukun yang terlupa harus diperbaiki sesuai ketentuan, tidak cukup dengan sujud sahwi."], "Dipakai di vault 14–15"],
+["Sujud sahwi & tilawah", "Sujud sahwi adalah dua kali sujud yang disunnahkan sebelum salam karena sebab tertentu, misalnya meninggalkan sunnah ab’adh, ragu jumlah rakaat atau tidak sengaja menambah rukun perbuatan.", ["Jika ragu tiga atau empat rakaat dalam sholat empat rakaat, ambil tiga, lengkapi satu rakaat, lalu dianjurkan sujud sahwi.", "Imam atau orang yang sholat sendiri dan lupa tasyahhud awal hingga berdiri tegak tidak kembali duduk; lanjutkan sholat dan dianjurkan sujud sahwi.", "Makmum harus mengikuti imam yang melakukan sujud sahwi sesuai ketentuan berjamaah.", "Sujud tilawah disunnahkan ketika membaca atau mendengar ayat sajdah sesuai ketentuan."], "Dipakai di vault 18–19, 28"],
+["Sholat berjamaah", "Sholat berjamaah dipimpin imam dan diikuti makmum.", ["Hadis riwayat Bukhari dan Muslim menyebut keutamaannya 27 derajat dibanding sholat sendiri.", "Imam harus memenuhi syarat, antara lain sah sholatnya dan bacaan Al-Fatihah yang memenuhi ketentuan.", "Makmum masbuq tidak memperoleh waktu cukup membaca Al-Fatihah bersama imam dengan kecepatan wajar.", "Jika sempat rukuk dengan thuma’ninah bersama imam sebelum imam bangkit, rakaat dapat terhitung sesuai ketentuan.", "Jika baru mendapatkan imam ketika i’tidal, rakaat itu tidak terhitung.", "Rakaat yang tertinggal dilengkapi setelah imam salam.", "Jika imam batal karena hadas saat sholat biasa, makmum dapat melanjutkan sendiri atau dengan imam pengganti."], "Dipakai di vault 16–17, 27"],
+["Sholat Jumat & khutbah", "Sholat Jumat wajib bagi laki-laki muslim yang memenuhi syarat, antara lain baligh, berakal, mukim, merdeka dan tidak memiliki uzur yang membebaskan kewajiban.", ["Dilaksanakan dua rakaat setelah dua khutbah.", "Rukun khutbah: hamdalah, shalawat Nabi dan wasiat takwa pada kedua khutbah; ayat Al-Qur’an pada salah satu khutbah; doa bagi kaum mukminin pada khutbah kedua."], "Dipakai di vault 20"],
+["Sholat jamak & qashar", "Qashar meringkas Zuhur, Asar atau Isya dari empat menjadi dua rakaat.", ["Jarak safar minimal dua marhalah; konversi berbeda, misalnya 80,64 km dan 88,704 km.", "Perjalanan bukan untuk maksiat; sudah keluar batas permukiman, berniat qashar saat takbiratul ihram, tetap musafir, dan tidak mengikuti imam yang sholat sempurna.", "Jamak menggabungkan Zuhur–Asar atau Maghrib–Isya.", "Subuh tidak dijamak atau diqashar; Maghrib tidak diqashar.", "Jamak taqdim dilakukan pada waktu pertama: dahulukan sholat pertama, niat jamak dalam sholat pertama sebelum salam, tidak berjeda lama (muwalah), dan safar berlanjut hingga memulai sholat kedua.", "Jamak ta’khir dilakukan pada waktu kedua: niat pada waktu pertama sebelum habis dengan waktu yang masih cukup, dan safar berlanjut hingga kedua sholat selesai.", "Tertib tidak disyaratkan untuk jamak ta’khir.", "Jamak tidak otomatis berarti qashar."], "Dipakai di vault 21–24, 30"],
+["Sholat orang sakit", "Sakit tidak otomatis menggugurkan kewajiban sholat bagi muslim yang tetap memenuhi syarat wajib.", ["Berdiri jika mampu; jika tidak, duduk; jika tidak mampu duduk, berbaring miring menghadap kiblat; jika tidak mampu, telentang sesuai ketentuan.", "Gerakan dilakukan semampunya, termasuk dengan isyarat jika diperlukan."], "Dipakai di vault 25"],
+["Sholat jenazah", "Hukumnya fardhu kifayah.", ["Rukunnya meliputi niat, berdiri bagi yang mampu, empat takbir, Al-Fatihah, shalawat Nabi, doa bagi jenazah dan salam.", "Tidak ada rukuk atau sujud.", "Urutan praktik: setelah takbir pertama membaca Al-Fatihah, kedua shalawat Nabi, ketiga doa untuk jenazah, keempat dianjurkan membaca doa lalu salam.", "Doa setelah takbir keempat bukan rukun."], "Dipakai di vault 26"],
+["Sholat khauf", "Sholat khauf dilaksanakan ketika terdapat ancaman bahaya yang memenuhi ketentuan, misalnya perang.", ["Salah satu tata caranya adalah sebagian jamaah sholat bersama imam dan sebagian berjaga secara bergantian.", "Tujuannya menjaga pelaksanaan sholat dan kewaspadaan.", "Dasar: QS. An-Nisa ayat 102; lihat juga QS. Al-Baqarah ayat 239."], "Dipakai di vault 29"]
+];
+let mi=-1;
+function renderMat(){if(mi<0){$("matTitle").textContent="📖 MATERI FIQIH SHOLAT";
+    $("matBody").innerHTML='<p style="margin:0 0 8px;font-size:14px">Pilih materi yang ingin dibaca sebelum bertanding. Mazhab Syafi\'i; rujukan: NU Online dan Quran.com.</p><div class="mgrid">'+M.map((m,i)=>`<button class="mcard" data-i="${i}"><span>${i+1}</span>${esc(m[0])}</button>`).join("")+"</div>";return}
+  const [t,p,l,n]=M[mi];$("matTitle").textContent="📖 MATERI "+(mi+1)+" DARI "+M.length;
+  $("matBody").innerHTML=`<div class="mview"><h4>${esc(t)}</h4><div class="mi">Fiqih Sholat • Materi ${mi+1}</div><p>${esc(p)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${n?`<div class="note">${esc(n)}</div>`:""}</div>
+  <div class="mnav"><button class="btn" data-go="prev" ${mi===0?"disabled":""}>← Sebelumnya</button><button class="btn" data-go="menu">☰ Daftar Materi</button>${mi===M.length-1?'<button class="btn gold" data-go="play">⚔ MULAI GAME</button>':'<button class="btn gold" data-go="next">Selanjutnya →</button>'}</div>`;
+  $("matOv").firstElementChild.scrollTop=0}
+$("matBtn").onclick=()=>{mi=-1;renderMat();$("matOv").classList.remove("hide")};
+$("matBody").onclick=e=>{const c=e.target.closest(".mcard"),g=e.target.closest("[data-go]");if(c)mi=+c.dataset.i;else if(g){const v=g.dataset.go;if(v==="play"){$("matOv").classList.add("hide");$("start").click();return}mi=v==="menu"?-1:v==="prev"?mi-1:mi+1}else return;renderMat()};
+$("matClose").onclick=()=>$("matOv").classList.add("hide");
+
+/* ---------- GURU ---------- */
+function askPw(fn){afterPw=fn;$("pw").value="";$("pwErr").textContent="";$("pwOv").classList.remove("hide");$("pw").focus()}
+$("guru1").onclick=()=>askPw(openEditor);
+$("guru2").onclick=()=>askPw(()=>{$("keyList").innerHTML=VQ.length?VQ.map((q,i)=>`<div title="${esc(q.t)}"><span>#${i+1} &nbsp;${q.lvl} ${q.pts} PTS<small class="kq">${esc(q.t)}</small></span><b>${L[q.k]}</b></div>`).join(""):'<p style="grid-column:1/-1;margin:0;font-size:14px">Soal dan posisi jawaban diacak setiap permainan. Kunci jawaban akan muncul di sini setelah pertandingan dimulai (buka lewat tombol 🔒 KUNCI di arena).</p>';$("keyOv").classList.remove("hide")});
+$("pwOk").onclick=()=>{if($("pw").value===PW){$("pwOv").classList.add("hide");afterPw&&afterPw()}else $("pwErr").textContent="Password salah."};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("pwOk").click()};
+$("pwCancel").onclick=()=>$("pwOv").classList.add("hide");$("keyClose").onclick=()=>$("keyOv").classList.add("hide");
+
+/* ---------- PANEL GURU: EDITOR BANK SOAL ---------- */
+let W=null, dirty=false;
+const LV=i=>i<10?["Mudah",100]:i<20?["Sedang",200]:["Sulit",300];
+function dialog(title,msg,btns=[["OK","gold"]]){return new Promise(res=>{$("dlgT").textContent=title;$("dlgM").textContent=msg;
+  $("dlgB").innerHTML=btns.map((b,i)=>`<button class="btn ${b[1]||""}" data-i="${i}">${esc(b[0])}</button>`).join("");
+  $("dlgOv").classList.remove("hide");$("dlgB").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;$("dlgOv").classList.add("hide");res(+b.dataset.i)};
+  $("dlgB").querySelector(".gold,button:last-child").focus()})}
+function setDirty(d){dirty=d;$("eState").className=d?"dirty":"saved";$("eState").textContent=d?"● Ada perubahan belum disimpan":"✓ Tersimpan"}
+function renderEditor(){let h="";
+  W.forEach((vs,v)=>{const [lv,pt]=LV(v);h+=`<div class="vhead" id="ev${v}">Vault #${pad(v+1)} · ${lv} — ${pt} poin</div>`;
+    vs.forEach((q,s)=>{h+=`<div class="ecard" data-v="${v}" data-s="${s}"><h5>${v+1}${"abc"[s]}. ${lv} — ${pt} poin<small>Soal ${"abc"[s]} dari 3</small></h5>
+      <label>Soal</label><textarea data-f="t">${esc(q.t)}</textarea>
+      <div class="g2">${[0,1,2,3].map(j=>`<div><label>Pilihan ${L[j]}</label><input data-f="o${j}" value="${esc(q.o[j])}"></div>`).join("")}</div>
+      <label>Jawaban Benar</label><select data-f="k">${[0,1,2,3].map(j=>`<option value="${j}" ${j===q.k?"selected":""}>${L[j]}</option>`).join("")}</select>
+      <label>Penjelasan</label><textarea data-f="e">${esc(q.e)}</textarea></div>`})});
+  $("eBody").innerHTML=h;
+  $("eJump").innerHTML=W.map((_,v)=>`<option value="${v}">Vault #${pad(v+1)} · ${LV(v)[0]}</option>`).join("")}
+function openEditor(){W=clone(BANK);renderEditor();setDirty(false);$("editor").classList.remove("hide");$("eBody").scrollTop=0}
+$("eBody").addEventListener("input",e=>{const el=e.target,c=el.closest(".ecard");if(!c||!el.dataset.f)return;
+  const q=W[+c.dataset.v][+c.dataset.s],f=el.dataset.f;
+  if(f==="t")q.t=el.value;else if(f==="e")q.e=el.value;else if(f==="k")q.k=+el.value;else q.o[+f[1]]=el.value;
+  c.classList.remove("bad");setDirty(true)});
+$("eBody").addEventListener("change",e=>{if(e.target.dataset.f==="k")e.target.dispatchEvent(new Event("input",{bubbles:true}))});
+$("eJump").onchange=()=>$("ev"+$("eJump").value).scrollIntoView({block:"start"});
+function check(b){for(let v=0;v<30;v++)for(let s=0;s<b[v].length;s++){const q=b[v][s];
+  if(!q.t.trim())return[v,s,"Teks soal masih kosong."];
+  if(q.o.some(x=>!x.trim()))return[v,s,"Ada pilihan jawaban yang masih kosong."];
+  if(new Set(q.o.map(x=>x.trim().toLowerCase())).size<4)return[v,s,"Ada pilihan jawaban yang sama."];}return null}
+function markBad(v,s){document.querySelectorAll(".ecard.bad").forEach(x=>x.classList.remove("bad"));
+  const c=document.querySelector(`.ecard[data-v="${v}"][data-s="${s}"]`);if(c){c.classList.add("bad");c.scrollIntoView({block:"center"})}}
+$("eSave").onclick=async()=>{const bad=check(W);if(bad){markBad(bad[0],bad[1]);await dialog("Belum bisa disimpan",`Soal ${bad[0]+1}${"abc"[bad[1]]}: ${bad[2]}`);return}
+  BANK=clone(W);const ok=store(SKEY,JSON.stringify(BANK));setDirty(false);
+  await dialog("Tersimpan",ok?"Perubahan bank soal sudah disimpan di browser ini dan langsung dipakai pada permainan berikutnya.":"Perubahan dipakai selama halaman ini terbuka, tetapi browser ini tidak mengizinkan penyimpanan permanen.")};
+$("eReset").onclick=async()=>{if(await dialog("Reset ke soal bawaan?","Semua perubahan soal, jawaban, dan penjelasan akan diganti dengan 90 soal bawaan. Password tidak berubah.",[["BATAL"],["YA, RESET","gold"]])!==1)return;
+  W=clone(DEF);BANK=clone(DEF);try{localStorage.removeItem(SKEY)}catch(e){}renderEditor();setDirty(false);await dialog("Selesai","Bank soal sudah kembali ke isi bawaan.")};
+$("ePw").onclick=()=>{for(const id of["pwOld","pwNew","pwNew2"])$(id).value="";$("pw2Err").textContent="";$("pw2Ov").classList.remove("hide");$("pwOld").focus()};
+$("pw2Cancel").onclick=()=>$("pw2Ov").classList.add("hide");
+$("pw2Ok").onclick=async()=>{const o=$("pwOld").value,n=$("pwNew").value,n2=$("pwNew2").value;
+  if(o!==PW)return $("pw2Err").textContent="Password lama salah.";
+  if(n.length<4)return $("pw2Err").textContent="Password baru minimal 4 karakter.";
+  if(n!==n2)return $("pw2Err").textContent="Konfirmasi password tidak sama.";
+  PW=n;const ok=store(PKEY,n);$("pw2Ov").classList.add("hide");
+  await dialog("Password diganti",ok?"Password guru sudah diganti dan tersimpan di browser ini.":"Password diganti selama halaman ini terbuka, tetapi browser ini tidak mengizinkan penyimpanan permanen.")};
+function printHTML(kunci){const b=W;let h=`<h1>${kunci?"Kunci Jawaban":"Bank Soal"} — Clash of Champions: Fiqih Sholat Arena</h1><p>${kunci?"Kunci dan penjelasan sesuai urutan pilihan di Panel Guru.":"90 soal pilihan ganda, 3 soal per vault."}</p>`;
+  [["Mudah",0],["Sedang",10],["Sulit",20]].forEach(([lv,st])=>{h+=`<h2>Tingkat ${lv} (Vault ${st+1}–${st+10}, ${LV(st)[1]} poin)</h2>`;
+    if(kunci){h+="<table><tr><th>No</th><th>Kunci</th><th>Penjelasan</th></tr>";
+      for(let v=st;v<st+10;v++)b[v].forEach((q,s)=>{h+=`<tr><td>${v+1}${"abc"[s]}</td><td>${L[q.k]}. ${esc(q.o[q.k])}</td><td>${esc(q.e)}</td></tr>`});h+="</table>"}
+    else for(let v=st;v<st+10;v++)b[v].forEach((q,s)=>{h+=`<div class="pq"><p><b>${v+1}${"abc"[s]}.</b> ${esc(q.t)}</p>${q.o.map((o,j)=>`<p>${L[j]}. ${esc(o)}</p>`).join("")}</div>`})});
+  return h}
+let jspdfP=null;
+function loadJsPDF(){if(window.jspdf)return Promise.resolve();if(jspdfP)return jspdfP;
+  jspdfP=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";sc.onload=ok;sc.onerror=()=>{jspdfP=null;no()};document.head.appendChild(sc)});return jspdfP}
+function buildPDF(kunci){const {jsPDF}=window.jspdf,d=new jsPDF({unit:"mm",format:"a4"}),M=16,Wd=210-2*M,H=297;let y=M;
+  const fix=t=>String(t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...");
+  const need=h=>{if(y+h>H-M){d.addPage();y=M}};
+  const text=(t,size,bold,indent=0,gap=1.2)=>{d.setFont("helvetica",bold?"bold":"normal");d.setFontSize(size);
+    const lines=d.splitTextToSize(fix(t),Wd-indent),lh=size*.42;need(lines.length*lh+gap);d.text(lines,M+indent,y+lh*.8);y+=lines.length*lh+gap};
+  text((kunci?"Kunci Jawaban":"Bank Soal")+" - Clash of Champions: Fiqih Sholat Arena",15,true,0,2);
+  text(kunci?"Kunci dan penjelasan sesuai urutan pilihan di Panel Guru.":"90 soal pilihan ganda, 3 soal per vault.",10,false,0,4);
+  [["Mudah",0],["Sedang",10],["Sulit",20]].forEach(([lv,st])=>{need(14);y+=2;text(`Tingkat ${lv} (Vault ${st+1}-${st+10}, ${LV(st)[1]} poin)`,12.5,true,0,1);
+    d.setDrawColor(150);d.line(M,y,M+Wd,y);y+=3;
+    for(let v=st;v<st+10;v++)W[v].forEach((q,s)=>{const no=`${v+1}${"abc"[s]}.`;
+      if(kunci){need(10);text(`${no}  ${L[q.k]}. ${q.o[q.k]}`,10.5,true,0,.6);text(q.e,10,false,6,2.4)}
+      else{need(24);text(`${no}  ${q.t}`,10.5,true,0,.8);q.o.forEach((o,j)=>text(`${L[j]}. ${o}`,10.5,false,6,.3));y+=2.6}})});
+  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont("helvetica","normal");d.setFontSize(8.5);d.setTextColor(110);d.text(`Halaman ${i} dari ${n}`,210-M,H-8,{align:"right"});d.setTextColor(0)}
+  return d.output("arraybuffer")}
+async function printOut(kunci){
+  const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
+  if(!dl){$("printArea").innerHTML=printHTML(kunci);window.print();return}
+  const fn=kunci?"kunci-jawaban-fiqih-sholat.pdf":"bank-soal-fiqih-sholat.pdf";
+  try{await loadJsPDF();await dl.save({filename:fn,data:new Uint8Array(buildPDF(kunci))});
+    await dialog("File PDF siap",`${fn} sedang diunduh. Buka file itu lalu cetak (Ctrl+P).`)}
+  catch(e){await dialog("Cetak gagal","PDF belum berhasil dibuat atau unduhan dibatalkan. Coba klik tombolnya lagi.")}}
+$("ePrintQ").onclick=()=>printOut(false);$("ePrintK").onclick=()=>printOut(true);
+$("eBack").onclick=async()=>{if(dirty&&await dialog("Keluar tanpa menyimpan?","Ada perubahan yang belum disimpan. Jika keluar sekarang, perubahan itu hilang.",[["TETAP DI SINI","gold"],["KELUAR"]])!==1)return;
+  $("editor").classList.add("hide");W=null;setDirty(false)};
+
+/* ---------- SELESAI ---------- */
+function finish(){if(ended)return;ended=true;clearInterval(tick);clearInterval(qTick);left=Math.max(left,0);renderClock();musicStop();
+  $("qOv").classList.add("hide");const r=[...teams].sort((a,b)=>b.score-a.score||b.b-a.b);
+  const tie=r.length>1&&r[0].score===r[1].score&&r[0].b===r[1].b;
+  $("finWin").textContent=tie?"SERI! Poin dan jumlah jawaban benar sama.":`Juara: ${r[0].name} — ${r[0].score} poin`;
+  $("finList").innerHTML=r.map((t,k)=>`<li class="${k===0&&!tie?"w":""}"><span>${k===0&&!tie?"👑":"#"+(k+1)} ${esc(t.name)}<small>Benar ${t.b} • Salah ${t.s} • Hangus ${t.h}</small></span><b>${t.score}</b></li>`).join("");
+  if($("resOv").classList.contains("hide"))showFin();else finPending=true}
+function showFin(){$("finOv").classList.remove("hide");try{sfx.fan()}catch(e){}}
+$("finAgain").onclick=()=>{closeAll();$("arena").classList.add("hide");$("setup").classList.remove("hide")};
+function closeAll(){document.body.classList.remove("warn","danger");for(const id of["qOv","pwOv","keyOv","finOv","matOv"])$(id).classList.add("hide");$("resOv").className="res hide";$("pauseOv").classList.add("hide")}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("pw2Ov").classList.contains("hide"))return $("pw2Cancel").click();if(!$("pwOv").classList.contains("hide"))return $("pwCancel").click();if(!$("qOv").classList.contains("hide"))$("qCancel").click()});
+}
+</script>
+</body>
+</html>
